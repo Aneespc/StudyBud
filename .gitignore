@@ -1,0 +1,19 @@
+# Virtual Environments
+env/
+myenv/
+venv/
+.venv/
+
+# Databases & Credentials
+db.sqlite3
+.env
+
+# Python Caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Django Static/Media Outputs
+staticfiles/
+media/

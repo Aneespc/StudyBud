@@ -1,0 +1,77 @@
+{% extends 'main.html' %}
+{% load static %}
+
+{% block content %}
+<main class="update-account layout">
+  <div class="container">
+    <div class="layout__box">
+      <div class="layout__boxHeader">
+        <div class="layout__boxTitle">
+          <a href="{% url 'user-profile' request.user.username %}">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+              <title>arrow-left</title>
+              <path d="M13.723 2.286l-13.723 13.714 13.719 13.714 1.616-1.611-10.96-10.96h27.625v-2.286h-27.625l10.965-10.965-1.616-1.607z"></path>
+            </svg>
+          </a>
+          <h3>Edit Profile</h3>
+        </div>
+      </div>
+
+      <div class="settings layout__body">
+        <form class="form" method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          {{ user_form.non_field_errors }}
+          {{ profile_form.non_field_errors }}
+
+          <div class="settings__avatar">
+            <div class="avatar avatar--large active">
+              {% if request.user.profile.avatar %}
+              <img src="{{ request.user.profile.avatar.url }}" />
+              {% else %}
+              <img src="{% static 'images/avatar.svg' %}" />
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="form__group form__avatar">
+            <label for="{{ profile_form.avatar.id_for_label }}">Upload new avatar</label>
+            {{ profile_form.avatar }}
+            {{ profile_form.avatar.errors }}
+          </div>
+
+          <div class="form__group">
+            <label for="{{ user_form.username.id_for_label }}">Username</label>
+            {{ user_form.username }}
+            {{ user_form.username.errors }}
+          </div>
+          <div class="form__group">
+            <label for="{{ user_form.email.id_for_label }}">Email</label>
+            {{ user_form.email }}
+            {{ user_form.email.errors }}
+          </div>
+          <div class="form__group">
+            <label for="{{ user_form.first_name.id_for_label }}">First name</label>
+            {{ user_form.first_name }}
+            {{ user_form.first_name.errors }}
+          </div>
+          <div class="form__group">
+            <label for="{{ user_form.last_name.id_for_label }}">Last name</label>
+            {{ user_form.last_name }}
+            {{ user_form.last_name.errors }}
+          </div>
+          <div class="form__group">
+            <label for="{{ profile_form.bio.id_for_label }}">Bio</label>
+            {{ profile_form.bio }}
+            {{ profile_form.bio.errors }}
+          </div>
+
+          <div class="form__action">
+            <a class="btn btn--dark" href="{% url 'user-profile' request.user.username %}">Cancel</a>
+            <button class="btn btn--main" type="submit">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock content %}

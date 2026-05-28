@@ -1,41 +1,78 @@
-{% extends 'main.html'%}
+{% extends 'main.html' %}
 
 {% block content %}
+<main class="auth layout">
+  <div class="container">
+    <div class="layout__box">
+      <div class="layout__boxHeader">
+        <div class="layout__boxTitle">
+          {% if page == 'login' %}
+          <h3>Login</h3>
+          {% else %}
+          <h3>Register</h3>
+          {% endif %}
+        </div>
+      </div>
 
-{% if page == 'login' %}
-<div>
-    <form method="POST" action="">
-        {%csrf_token%}
+      <div class="layout__body">
+        {% if page == 'login' %}
+        <p class="auth__tagline">Find your study partner</p>
 
-        <label>Username</label>
-        <input type="text" name="username" placeholder="Enter Username"/>
+        <form class="form" method="POST" action="">
+          {% csrf_token %}
 
-        <label>Password</label>
-        <input type="password" name="password" placeholder="Enter Password"/>
-        
-        <input type="submit" value="Login"/>
-         
-    </form>
-    <p>Havent signed up yet?</p>
-    <a href="{% url 'register' %}">sign up</a>
-</div>
+          <div class="form__group">
+            <label for="username">Username</label>
+            <input id="username" type="text" name="username" placeholder="Enter your username" autocomplete="username" />
+          </div>
 
-{% else %}
-<div>
-    <form method="POST" action="">
-        {%csrf_token%}
-        {{form.as_p}}
+          <div class="form__group">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" />
+          </div>
 
-      
-        
-        <input type="submit" value="Register"/>
-         
-    </form>
-    <p>Already signed up?</p>
-    <a href="{% url 'logins' %}">Login</a>
-</div>
-{% endif %}
+          <button class="btn btn--main" type="submit">Login</button>
+        </form>
 
+        <div class="auth__action">
+          <p>Haven't signed up yet?</p>
+          <a class="btn btn--link" href="{% url 'register' %}">Sign up</a>
+        </div>
+        {% else %}
+        <p class="auth__tagline">Create your StudyBuddy account</p>
 
+        <form class="form" method="POST" action="">
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+
+          <div class="form__group">
+            <label for="{{ form.username.id_for_label }}">Username</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+          </div>
+
+          <div class="form__group">
+            <label for="{{ form.password1.id_for_label }}">Password</label>
+            {{ form.password1 }}
+            {{ form.password1.errors }}
+          </div>
+
+          <div class="form__group">
+            <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+            {{ form.password2 }}
+            {{ form.password2.errors }}
+          </div>
+
+          <button class="btn btn--main" type="submit">Register</button>
+        </form>
+
+        <div class="auth__action">
+          <p>Already signed up?</p>
+          <a class="btn btn--link" href="{% url 'logins' %}">Login</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</main>
 {% endblock content %}
-
